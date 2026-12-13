@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulación de Armado</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-text">
+        <h1>Simulación de Armado</h1>
+        <p class="brand-subtitle">Arquitectura de Hardware, Ensamblaje Interactivo 4D y Diagnóstico Técnico</p>
+      </div>
+
+      <button id="btnOpenReportTop" class="cta-report" type="button">
+        <span>📄</span>
+        <span>Descargar / Copiar Informe Final UBI (MOD-603)</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="meta-bar">
+    <div class="meta-bar-inner">
+      <span><strong>Estudiante:</strong> Danitza Aisha Guarachi Tola (6to Semestre)</span>
+      <span><strong>Docente:</strong> Mg. Sc. Marco Antonio Dorado Gómez</span>
+      <span><strong>Cotización Base:</strong> Galería Universal Center – Local B-2 · <strong>Tipo de Cambio:</strong> 12.00 Bs/USD</span>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Módulos del sistema">
+    <button class="tab-btn active" data-tab="tab-hardware" type="button">1. Arquitectura de Hardware y Presupuesto</button>
+    <button class="tab-btn" data-tab="tab-armado" type="button">2. Laboratorio de Ensamblaje 4D (4K UHD)</button>
+    <button class="tab-btn" data-tab="tab-software" type="button">3. Despliegue de SO y Diagnóstico CMD</button>
+    <button class="tab-btn" data-tab="tab-informe" type="button">4. Documentación Técnica e Informe PDF</button>
+  </nav>
+
+  <main class="container">
+    <!-- MÓDULO 1: ARQUITECTURA DE HARDWARE Y PRESUPUESTO -->
+    <section id="tab-hardware" class="panel active">
+      <div class="grid-main">
+        <div>
+          <div class="card">
+            <h2 class="section-heading">Especificación Técnica y Selección de Componentes</h2>
+            <p class="muted-note">Catálogo verificado de <strong>Galería Universal Center – Local B-2</strong> (moneda original $ o Bs con conversión automática a 12.00 Bs/USD).</p>
+            <div id="componentsForm"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-heading">Costos Operativos Complementarios (Opcional)</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-top:10px;">
+              <div>
+                <label class="comp-title" for="inputSoftwareCost">Software y licencias (Bs)</label>
+                <input id="inputSoftwareCost" type="number" min="0" value="0" />
+              </div>
+              <div>
+                <label class="comp-title" for="inputServiceCost">Servicios técnicos (Bs)</label>
+                <input id="inputServiceCost" type="number" min="0" value="0" />
+              </div>
+              <div>
+                <label class="comp-title" for="inputOtherCost">Otros costos (Bs)</label>
+                <input id="inputOtherCost" type="number" min="0" value="0" />
+              </div>
+              <div>
+                <label class="comp-title" for="inputDiscount">Descuentos comerciales (Bs)</label>
+                <input id="inputDiscount" type="number" min="0" value="0" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 class="section-heading">Auditoría de Compatibilidad Lógica y Eléctrica</h3>
+            <div id="compatBox" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-heading">Consolidado Económico del Proyecto</h3>
+            <table class="summary-table" id="budgetSummaryTable" style="margin-top:8px;"></table>
+            <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+              <button class="btn btn-primary" id="btnGoArmado" type="button">Iniciar Ensamblaje 4D →</button>
+              <button class="btn btn-gold" id="btnOpenReportSide" type="button">📄 Exportar Informe / PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2: LABORATORIO DE ENSAMBLAJE 4D -->
+    <section id="tab-armado" class="panel">
+      <div class="armado-hero">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2>Estación de Ensamblaje Interactivo 4D – Arquitectura PC / Servidor</h2>
+            <p>Visualización 4K UHD con vista explosiva en tiempo real, flujo térmico de aire, rieles eléctricos y rotación orbital 360°.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-gold" id="btnAutoAssemble" type="button">▶ Ejecutar Ensamblaje Completo</button>
+            <button class="btn btn-outline" id="btnResetAssemble" type="button">↺ Reiniciar Estación</button>
+          </div>
+        </div>
+
+        <div class="esd-bar">
+          <label><input type="checkbox" checked /> Pulsera antiestática ESD conectada</label>
+          <label><input type="checkbox" checked /> Superficie dieléctrica aislada</label>
+          <label><input type="checkbox" checked /> Alimentación 220V desconectada</label>
+          <label><input type="checkbox" checked /> Herramientas: Phillips #2 y pasta térmica</label>
+        </div>
+      </div>
+
+      <div class="layout-4d">
+        <div class="stage-4d-wrap">
+          <div class="stage-4d-header">
+            <strong id="chassisTitle">Estación de Trabajo / Servidor</strong>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <span class="pill pill-gold">4D · 4K UHD (3840×2160)</span>
+              <span id="postBadge" class="pill pill-wait">Ensamblaje: 0 / 8</span>
+            </div>
+          </div>
+
+          <div class="viewport-4d-box">
+            <canvas id="canvas4D" class="canvas-4d" width="3840" height="2160"></canvas>
+            <div class="hud-4d-overlay">
+              <div class="hud-box" id="hudTelemetryLeft">
+                <strong>TELEMETRÍA 4D</strong><br>
+                Estado: En montaje<br>
+                Consumo: 0 W
+              </div>
+              <div class="hud-box" id="hudTelemetryRight">
+                <strong>TÉRMICA &amp; ENERGÍA</strong><br>
+                Temp CPU: -- °C<br>
+                Rieles: Standby
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-4d-bar">
+            <div class="explode-control">
+              <span><strong>Vista Explosiva 4D:</strong></span>
+              <input id="rangeExplode4D" type="range" min="0" max="100" value="0" />
+              <span id="explodePct" style="min-width:36px; text-align:right; color:#ebd094; font-weight:700;">0%</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-gold btn-sm" id="btnToggleOrbit" type="button">⟳ Auto-Órbita</button>
+              <button class="btn btn-primary btn-sm" id="btnToggleFlow" type="button">💨 Flujo Térmico: ON</button>
+              <button class="btn btn-outline btn-sm cam-btn" data-cam="isometrica" type="button">Vista 4D</button>
+              <button class="btn btn-outline btn-sm cam-btn" data-cam="placa" type="button">Placa Madre</button>
+              <button class="btn btn-outline btn-sm cam-btn" data-cam="escritorio" type="button">Estación</button>
+            </div>
+          </div>
+
+          <div class="bios-box" id="biosScreen">UEFI BIOS / POST en espera... Completa las 8 fases de montaje para energizar el sistema en 4D.</div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <h3 class="section-heading">Protocolo de Montaje Paso a Paso</h3>
+          <p class="muted-note" style="margin-top:4px;">Pasa el cursor sobre un paso para resaltarlo en el modelo 4D y pulsa <strong>Montar</strong>.</p>
+          <div id="assemblyStepsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3: DESPLIEGUE DE SO Y CMD MANUAL -->
+    <section id="tab-software" class="panel">
+      <div class="grid-main">
+        <div class="card">
+          <h2 class="section-heading">Despliegue Limpio de Windows 11 Pro (Edición 24H2)</h2>
+          <p class="muted-note">Inicialización GPT/UEFI, controladores certificados y suite esencial de productividad.</p>
+
+          <div style="background:#f8fafd; border:1px solid #c2cddc; border-radius:10px; padding:14px; margin-bottom:14px;">
+            <strong>1. Estructura de Particiones GPT en <span id="osDiskName">SSD</span>:</strong>
+            <table class="summary-table" style="margin-top:8px; font-size:0.82rem;">
+              <thead>
+                <tr style="background:#e3eaf4;">
+                  <th style="text-align:left;">Partición</th>
+                  <th style="text-align:left;">Capacidad</th>
+                  <th style="text-align:left;">Formato</th>
+                  <th style="text-align:left;">Tipo GPT</th>
+                </tr>
+              </thead>
+              <tbody id="gptTableBody"></tbody>
+            </table>
+
+            <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnRunOsInstall" type="button">💿 Ejecutar Instalación Windows 11 Pro 24H2</button>
+              <span id="osInstallStatus" class="pill pill-wait">Pendiente</span>
+            </div>
+            <div id="osProgressLog" style="margin-top:8px; font-size:0.82rem; color:#273244;"></div>
+          </div>
+
+          <div style="background:#f8fafd; border:1px solid #c2cddc; border-radius:10px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>2. Controladores Oficiales y Aplicaciones (Tabla Nro. 5)</strong>
+              <button class="btn btn-emerald btn-sm" id="btnInstallAllApps" type="button">Instalar todo</button>
+            </div>
+            <div id="driversAppsList" style="margin-top:8px; font-size:0.83rem;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-heading">Terminal de Diagnóstico Técnico (Consola CMD Manual)</h3>
+          <p class="muted-note">Escribe manualmente cada comando de verificación en la línea de comandos y presiona <strong>Enter</strong>:</p>
+
+          <div class="cmd-console" id="cmdTerminal">Microsoft Windows [Versión 10.0.26100.2454 - Entorno Simulado]
+(c) Microsoft Corporation. Todos los derechos reservados.
+Escribe "help" para consultar los comandos de diagnóstico disponibles.</div>
+
+          <form id="cmdForm" class="cmd-prompt-bar">
+            <span class="cmd-prompt-prefix">C:\Windows\System32&gt;</span>
+            <input id="cmdInput" class="cmd-input" type="text" placeholder="Escribe un comando (ej: systeminfo)" autocomplete="off" spellcheck="false" />
+            <button class="btn btn-gold btn-sm" type="submit">Ejecutar</button>
+          </form>
+
+          <div class="cmd-help-box">
+            <strong>Comandos válidos de verificación:</strong>
+            <code>systeminfo</code>, <code>sfc /scannow</code>, <code>DISM /Online /Cleanup-Image /CheckHealth</code>, <code>chkdsk C:</code>, <code>mdsched</code>, <code>pnputil /enum-devices /problem</code>, <code>wmic cpu get loadpercentage</code>, <code>ipconfig /all</code>, <code>ping 8.8.8.8</code> (auxiliares: <code>help</code>, <code>ver</code>, <code>cls</code>).
+          </div>
+
+          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; color:#4b5a70;">Usa las flechas ↑ / ↓ para recuperar comandos recientes.</span>
+            <span id="cmdCountBadge" class="pill pill-ok">0 / 8 pruebas verificadas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 4: DOCUMENTACIÓN TÉCNICA E INFORME PDF -->
+    <section id="tab-informe" class="panel">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
+        <div>
+          <h2 class="section-heading" style="margin-bottom:4px;">Documentación Técnica – Informe Final UBI (MOD-603)</h2>
+          <p class="muted-note" style="margin:0;">Formato ejecutivo con tablas renovadas, fecha automática y conversión a 12.00 Bs/USD.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-emerald" id="btnDownloadPdfInline" type="button">📑 Descargar PDF</button>
+          <button class="btn btn-primary" id="btnCopyHtmlInline" type="button">📋 Copiar todo el informe</button>
+          <button class="btn btn-outline" id="btnCopyTextInline" type="button">📝 Copiar texto plano</button>
+          <button class="btn btn-outline" id="btnDownloadTxtInline" type="button">⬇ Descargar .TXT</button>
+        </div>
+      </div>
+      <div id="inlineReportPreview" style="border:1px solid #c2cddc; border-radius:10px; padding:26px; background:#ffffff; max-height:74vh; overflow-y:auto;"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DE DESCARGA PDF / COPIA RÁPIDA -->
+  <div id="reportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-window">
+      <div class="modal-top">
+        <strong id="modalTitle">Informe Final UBI (MOD-603) – Exportación PDF y Word</strong>
+        <button id="btnCloseModal" class="btn btn-outline btn-sm" type="button">✕ Cerrar</button>
+      </div>
+      <div class="modal-toolbar">
+        <button class="btn btn-emerald" id="btnModalDownloadPdf" type="button">📑 Descargar PDF</button>
+        <button class="btn btn-primary" id="btnModalCopyHtml" type="button">📋 Copiar todo el informe (Word)</button>
+        <button class="btn btn-outline" id="btnModalCopyTxt" type="button">📝 Copiar texto plano</button>
+        <button class="btn btn-outline" id="btnModalDownloadTxt" type="button">⬇ Descargar .TXT</button>
+      </div>
+      <div class="modal-content" id="modalReportBody"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor exclusivo de impresión para generar PDF limpio -->
+  <div id="printRoot"></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="catalog.js"></script>
+  <script src="pc3d.js"></script>
+  <script src="report.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
